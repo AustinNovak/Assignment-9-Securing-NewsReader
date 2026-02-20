@@ -1,25 +1,28 @@
-import ArticleCard from '../components/ArticleCard';
+import { useAuth } from '../context/AuthContext';
 import { useArticles } from '../context/ArticlesContext';
+import ArticleCard from '../components/ArticleCard';
 
 function SavedArticlesPage() {
-  const { savedArticles } = useArticles();
+  const { isAuthenticated } = useAuth();
+  const { getUserSavedArticles } = useArticles();
+
+  if (!isAuthenticated) {
+    return (
+      <main>
+        <h2>Saved Articles</h2>
+        <p>Please log in to see your saved articles.</p>
+      </main>
+    );
+  }
+
+  const savedArticles = getUserSavedArticles();
 
   return (
-    <div>
-      <h2 className="page-heading">Saved Articles</h2>
-      
-      {/* ⚠️ SECURITY ISSUE: This page should require authentication */}
-      <div className="warning-banner">
-        <p>
-          ⚠️ Currently, all saved articles are shared by everyone! 
-          This page needs authentication to make articles user-specific.
-        </p>
-      </div>
+    <main>
+      <h2>Your Saved Articles</h2>
 
       {savedArticles.length === 0 ? (
-        <div className="message">
-          No saved articles yet. Browse articles and click the bookmark icon to save them!
-        </div>
+        <p>You haven't saved any articles yet.</p>
       ) : (
         <div className="articles-grid">
           {savedArticles.map((article, index) => (
@@ -27,8 +30,8 @@ function SavedArticlesPage() {
           ))}
         </div>
       )}
-    </div>
+    </main>
   );
-};
+}
 
 export default SavedArticlesPage;

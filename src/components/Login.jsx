@@ -15,17 +15,13 @@ function Login() {
     e.preventDefault();
     setError('');
 
-    // Basic validation
     if (!username.trim() || !password.trim()) {
       setError('Please enter both username and password');
       return;
     }
 
-    // Mock authentication - accepts any username/password
-    // In a real app, this would validate against a backend
     try {
       login(username, password, selectedRole);
-      // Redirect to saved articles after successful login
       navigate('/saved');
     } catch (err) {
       setError('Login failed. Please try again.');
@@ -36,7 +32,9 @@ function Login() {
     <div className="login-container">
       <div className="login-card">
         <h2>Login to NewsReader</h2>
-        <p className="login-subtitle">Access your personalized news experience</p>
+        <p className="login-subtitle">
+          Access your personalized news experience
+        </p>
 
         {error && <div className="error-message">{error}</div>}
 
@@ -71,11 +69,14 @@ function Login() {
               onChange={(e) => setSelectedRole(e.target.value)}
             >
               <option value="regular">Regular User</option>
-              <option value="premium">Premium User</option>
+              <option value="admin">Admin</option>
             </select>
           </div>
 
-          <button type="submit" className="btn btn-primary login-button">
+          <button
+            type="submit"
+            className="btn btn-primary login-button"
+          >
             Login
           </button>
         </form>
@@ -83,11 +84,11 @@ function Login() {
         <div className="demo-accounts">
           <p className="demo-title">Demo Accounts (for testing):</p>
           <p>Any username/password combination will work</p>
-          <p>Select "Regular" or "Premium" to test different access levels</p>
+          <p>Select "Regular" or "Admin" to test different access levels</p>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default Login;
